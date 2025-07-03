@@ -24,6 +24,7 @@ A user-friendly personal finance tracker built with Django to help users log exp
 ---
 ##🤝 Contributing
 Contributions are welcome!
+<br>
 If you'd like to suggest a feature or fix a bug:
 
 Fork the repository
