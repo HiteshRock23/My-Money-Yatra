@@ -27,10 +27,9 @@ Contributions are welcome!
 If you'd like to suggest a feature or fix a bug:
 
 Fork the repository
-
 Create a new branch
-
 Submit a pull request
 
 
-
+## Note
+This application is for tracking and managing expenses only. It does not handle actual money transactions. 
