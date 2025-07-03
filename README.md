@@ -17,7 +17,7 @@ A user-friendly personal finance tracker built with Django to help users log exp
 
 
 ---
-
+git stat
 ## 🧰 Tech Stack
 
 - **Backend**: Django (Python)
