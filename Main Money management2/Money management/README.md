@@ -26,10 +26,10 @@ A user-friendly personal finance tracker built with Django to help users log exp
 Contributions are welcome!
 <br>
 If you'd like to suggest a feature or fix a bug:
-
-Fork the repository
-Create a new branch
-Submit a pull request
+<br>
+Fork the repository<br>
+Create a new branch<br>
+Submit a pull request<br>
 
 
 ## Note
