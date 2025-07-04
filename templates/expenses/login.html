@@ -1,0 +1,66 @@
+{% extends 'expenses/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <style>
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .login-header {
+            background: linear-gradient(135deg, #bfa14a 0%, #7d6b4f 100%);
+            color: #f4efe8;
+            border-bottom: none;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #bfa14a 0%, #7d6b4f 100%);
+            border: none;
+            color: #f4efe8;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            background: linear-gradient(135deg, #7d6b4f 0%, #bfa14a 100%);
+            color: #f4efe8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(191, 161, 74, 0.2);
+        }
+        .register-link {
+            color: #bfa14a;
+            transition: color 0.3s ease;
+        }
+        .register-link:hover {
+            color: #7d6b4f;
+        }
+    </style>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card login-card shadow-lg border-0 rounded-lg mt-5">
+                    <div class="card-header login-header text-center py-4">
+                        <h3 class="mb-0">Welcome Back!</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            {{ form|crispy }}
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-login btn-lg">Sign In</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center py-3 bg-transparent border-top-0">
+                        <div class="small">
+                            New to Smart Money? <a href="{% url 'register' %}" class="register-link text-decoration-none">Create an account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
