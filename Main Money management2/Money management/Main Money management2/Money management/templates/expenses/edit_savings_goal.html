@@ -1,0 +1,81 @@
+{% extends 'expenses/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Edit Savings Goal{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <style>
+        .luxury-card {
+            background: #f4efe8;
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(191, 161, 74, 0.08), 0 1.5px 6px rgba(125, 107, 79, 0.04);
+            padding: 2.5rem 2rem;
+            margin-top: 2rem;
+        }
+        .luxury-btn {
+            background: #bfa14a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+        .luxury-btn:hover {
+            background: #7d6b4f;
+            color: #fff;
+        }
+        .form-label {
+            color: #7d6b4f;
+            font-weight: 500;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #e9e2d0;
+        }
+    </style>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="luxury-card">
+                    <h2 class="mb-4 text-center" style="color: #bfa14a; font-family: 'Lora', serif;">Edit Savings Goal</h2>
+                    <form method="post" novalidate enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        {% if goal.picture %}
+                            <div class="mb-3 text-center">
+                                <img src="{{ goal.picture.url }}" alt="Goal Picture" class="goal-picture" style="max-width: 250px; height: auto; border-radius: 8px;">
+                            </div>
+                        {% endif %}
+
+                        {{ form.title|as_crispy_field }}
+                        {{ form.target_amount|as_crispy_field }}
+                        <p class="mb-1"><strong>Current Saved:</strong> ₹{{ goal.current_amount }}</p>
+                        <p class="mb-1"><strong>Target:</strong> ₹{{ goal.target_amount }}</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: {% widthratio goal.current_amount goal.target_amount 100 %}%;" aria-valuenow="{% widthratio goal.current_amount goal.target_amount 100 %}" aria-valuemin="0" aria-valuemax="100">{% widthratio goal.current_amount goal.target_amount 100 %}%</div>
+                        </div>
+                        
+                        {{ form.start_date|as_crispy_field }}
+                        {{ form.end_date|as_crispy_field }}
+                        {{ form.priority|as_crispy_field }}
+                        {{ form.why_it_matters|as_crispy_field }}
+                        {{ form.picture|as_crispy_field }}
+
+                        <hr>
+                        <h4>Add Money</h4>
+                        <div class="input-group mb-3">
+                            {{ form.amount_to_add|as_crispy_field }}
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="luxury-btn px-4 py-2 me-2">Update Goal</button>
+                            <a href="{% url 'list_savings_goals' %}" class="btn btn-outline-secondary px-4 py-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

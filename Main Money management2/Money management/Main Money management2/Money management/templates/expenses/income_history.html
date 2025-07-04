@@ -1,0 +1,246 @@
+{% extends 'expenses/base.html' %}
+{% block title %}Income History{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="container animate__animated animate__fadeIn">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-5 fw-bold text-gradient" style="font-family: 'Lora', serif;">Income History</h1>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        {% if incomes %}
+        <div class="card mb-4" style="background: #f4efe8; border: none;">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr style="background: #f6f3ee; color: #7d6b4f; font-family: 'Montserrat', sans-serif;">
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for income in incomes %}
+                            <tr id="income-row-{{ income.id }}" class="animate__animated animate__fadeIn" data-income-id="{{ income.id }}" style="font-family: 'Montserrat', sans-serif;">
+                                <form id="form-{{ income.id }}" method="post" action="{% url 'edit_income' income.id %}">
+                                    {% csrf_token %}
+                                    <td>{{ income.date|date:"M d, Y" }}</td>
+                                    <td><span class="badge" style="background: #e9e2d0; color: #7d6b4f;">{{ income.category.name|default:"Uncategorized" }}</span></td>
+                                    <td class="description-display">{{ income.description }}</td>
+                                    <td class="description-edit" style="display: none;">
+                                        <input type="text" name="description" value="{{ income.description }}" class="form-control form-control-sm" required />
+                                    </td>
+                                    <td class="source-display">{% if income.source %}{{ income.source }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                                    <td class="source-edit" style="display: none;">
+                                        <input type="text" name="source" value="{{ income.source }}" class="form-control form-control-sm" />
+                                    </td>
+                                    <td class="amount-display fw-bold" style="color: #bfa14a;">₹{{ income.amount }}</td>
+                                    <td class="amount-edit" style="display: none;">
+                                        <input type="number" name="amount" value="{{ income.amount }}" class="form-control form-control-sm" step="0.01" required />
+                                    </td>
+                                    <td>
+                                        <div class="btn-group action-buttons-display">
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" title="Edit" onclick="toggleEditMode('{{ income.id }}')">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                        </div>
+                                        <div class="btn-group action-buttons-edit" style="display: none;">
+                                            <button type="submit" class="btn btn-sm btn-outline-success" title="Save">
+                                                <i class="bi bi-check-lg"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" title="Cancel" onclick="cancelEditMode('{{ income.id }}', '{{ income.description }}', '{{ income.source }}', '{{ income.amount }}')">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </form>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Delete" onclick="deleteIncome('{{ income.id }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: #f6f3ee; color: #7d6b4f; font-family: 'Montserrat', sans-serif;">
+                                <td colspan="4" class="text-end"><strong>Total Income:</strong></td>
+                                <td class="fw-bold" style="color: #bfa14a;">₹{{ total_income }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- New card for Income Category Distribution Chart -->
+        <div class="card mb-4" style="background: #f4efe8; border: none;">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-pie-chart text-success"></i>
+                    Income Category Distribution
+                </h5>
+                <canvas id="incomeCategoryChart" height="200"></canvas>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert alert-info animate__animated animate__fadeIn" style="background: #f4efe8; color: #7d6b4f; border: none;">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                <div>
+                    <h4 class="alert-heading">No Income Found!</h4>
+                    <p class="mb-0">You haven't recorded any income yet. Start by adding your first income.</p>
+                </div>
+            </div>
+            <hr>
+            <a href="{% url 'add_income' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Income
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .text-gradient {
+        background: linear-gradient(45deg, #bfa14a, #7d6b4f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .card {
+        border-radius: 18px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    .badge {
+        font-size: 1em;
+        font-family: 'Montserrat', sans-serif;
+        border-radius: 8px;
+        padding: 0.5em 1em;
+    }
+</style>
+{% block extra_js %}
+<script>
+    console.log('toggleEditMode called for incomeId:', incomeId);
+    function toggleEditMode(incomeId) {
+        var row = document.getElementById('income-row-' + incomeId);
+        if (row) {
+            // Toggle display of text vs. input fields
+            row.querySelector('.description-display').style.display = 'none';
+            row.querySelector('.description-edit').style.display = 'table-cell';
+            row.querySelector('.source-display').style.display = 'none';
+            row.querySelector('.source-edit').style.display = 'table-cell';
+            row.querySelector('.amount-display').style.display = 'none';
+            row.querySelector('.amount-edit').style.display = 'table-cell';
+
+            // Toggle display of buttons
+            row.querySelector('.action-buttons-display').style.display = 'none';
+            row.querySelector('.action-buttons-edit').style.display = 'block'; // or 'flex' depending on styling
+        }
+    }
+
+    function cancelEditMode(incomeId, originalDescription, originalSource, originalAmount) {
+        var row = document.getElementById('income-row-' + incomeId);
+        if (row) {
+            // Revert input values to original
+            row.querySelector('input[name="description"]').value = originalDescription;
+            row.querySelector('input[name="source"]').value = originalSource;
+            row.querySelector('input[name="amount"]').value = originalAmount;
+
+            // Toggle display of text vs. input fields back
+            row.querySelector('.description-display').style.display = 'table-cell';
+            row.querySelector('.description-edit').style.display = 'none';
+            row.querySelector('.source-display').style.display = 'table-cell';
+            row.querySelector('.source-edit').style.display = 'none';
+            row.querySelector('.amount-display').style.display = 'table-cell';
+            row.querySelector('.amount-edit').style.display = 'none';
+
+            // Toggle display of buttons back
+            row.querySelector('.action-buttons-display').style.display = 'block'; // or 'flex'
+            row.querySelector('.action-buttons-edit').style.display = 'none';
+        }
+    }
+
+    function deleteIncome(incomeId) {
+        if (confirm('Are you sure you want to delete this income record?')) {
+            fetch(`/expenses/delete_income/${incomeId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    const row = document.getElementById(`income-row-${incomeId}`);
+                    if (row) {
+                        row.remove();
+                        alert('Income record deleted successfully!');
+                    }
+                } else {
+                    alert('Failed to delete income record.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during deletion.');
+            });
+        }
+    }
+
+    // Helper function to get CSRF token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = cookie.substring(name.length + 1);
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    // Income Category Distribution Pie Chart (new code)
+    const incomeCategoryCtx = document.getElementById('incomeCategoryChart').getContext('2d');
+    new Chart(incomeCategoryCtx, {
+        type: 'pie',
+        data: {
+            labels: {{ income_category_labels|safe }},
+            datasets: [{
+                data: {{ income_category_data|safe }},
+                backgroundColor: [
+                    '#8BC34A', '#FFC107', '#03A9F4', '#E91E63', '#673AB7', '#FF5722',
+                    '#CDDC39', '#9C27B0', '#00BCD4', '#795548', '#607D8B', '#F44336'
+                ],
+                hoverBackgroundColor: [
+                    '#8BC34A', '#FFC107', '#03A9F4', '#E91E63', '#673AB7', '#FF5722',
+                    '#CDDC39', '#9C27B0', '#00BCD4', '#795548', '#607D8B', '#F44336'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        color: 'var(--text-color)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %} 

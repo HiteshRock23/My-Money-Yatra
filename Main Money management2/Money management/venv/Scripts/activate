@@ -35,7 +35,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\DEll\Downloads\Money management\venv"
+VIRTUAL_ENV="C:\Users\DEll\Downloads\Main money management\Main Money management2\Money management\venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"
