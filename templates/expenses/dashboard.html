@@ -5,7 +5,7 @@
 <div class="main-content">
     <div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 70vh;">
         <h1 class="display-3 fw-bold text-center mb-4" style="font-family: 'Lora', serif;">
-            Smart Money — Where Financial Stability Begins.
+            MY MONEY YATRA — Where Financial Stability Begins.
         </h1>
         <p class="text-center mb-4" style="font-size: 1.1rem; color: #bfa14a; font-family: 'Montserrat', sans-serif;">
             Track. Save. Grow. Repeat.
@@ -48,6 +48,32 @@
         .card {
             border-radius: 18px;
             box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+        /* Extra mobile compactness */
+        @media (max-width: 600px) {
+            .navbar, .navbar.navbar-expand-lg {
+                min-height: 36px !important;
+                padding-top: 0.05rem !important;
+                padding-bottom: 0.05rem !important;
+            }
+            .navbar-brand {
+                font-size: 0.95rem !important;
+                padding: 0.05rem 0.3rem !important;
+            }
+            h1.display-3 {
+                font-size: 1.45rem !important;
+                margin-bottom: 0.7rem !important;
+            }
+            .text-center.mb-4 {
+                font-size: 1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .card {
+                padding: 1rem 0.5rem !important;
+            }
+            .card-title, .card h2 {
+                font-size: 1.15rem !important;
+            }
         }
     </style>
 </div>

@@ -1,8 +1,8 @@
 
 
-# 💰 Money Management Web Application
+# 💰 MY MONEY YATRA
 
-A user-friendly personal finance tracker built with Django to help users log expenses, manage savings goals, analyze trends, and gain control over their finances — all in one place , just geting rid of pen and paper.
+A user-friendly personal finance tracker built with Django to help users log expenses, manage savings goals, analyze trends, and gain control over their finances — all in one place, just getting rid of pen and paper.
 
 ---
 

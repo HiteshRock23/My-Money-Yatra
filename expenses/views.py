@@ -9,8 +9,8 @@ from datetime import datetime, timedelta, date
 import json # Import the json module
 from .models import Expense, SavingsGoal, Balance, Category, Achievement, IncomeCategory, Income, GoalContribution
 from .forms import ExpenseForm, SavingsGoalForm, BalanceForm, CategoryForm, UserRegistrationForm, IncomeCategoryForm, IncomeForm, GoalContributionForm, FeedbackForm
-from django.contrib.auth.forms import UserChangeForm, PasswordChangeForm
-from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.forms import UserChangeForm, PasswordChangeForm, AuthenticationForm
+from django.contrib.auth import update_session_auth_hash, authenticate, login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from django.urls import reverse_lazy
@@ -269,6 +269,25 @@ def register(request):
     else:
         form = UserRegistrationForm()
     return render(request, 'expenses/register.html', {'form': form})
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+    
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            password = form.cleaned_data.get('password')
+            user = authenticate(request, username=username, password=password)
+            if user is not None:
+                login(request, user)
+                messages.success(request, f'Welcome back, {user.username}!')
+                return redirect('dashboard')
+    else:
+        form = AuthenticationForm()
+    
+    return render(request, 'expenses/login.html', {'form': form})
 
 @login_required
 def edit_expense(request, expense_id):

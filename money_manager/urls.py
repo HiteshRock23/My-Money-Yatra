@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from django.views.generic import RedirectView
-from expenses.views import register
+from expenses.views import register, login_view
 from django.conf import settings
 from django.conf.urls.static import static
 from expenses.views import terms_and_conditions
@@ -29,10 +29,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', landing_page, name='home'),
     path('expenses/', include('expenses.urls')),
-    path('login/', auth_views.LoginView.as_view(
-        template_name='expenses/login.html',
-        redirect_authenticated_user=True
-    ), name='login'),
+    path('login/', login_view, name='login'),
     path('logout/', auth_views.LogoutView.as_view(
         template_name='expenses/logout.html',
         next_page='home',
