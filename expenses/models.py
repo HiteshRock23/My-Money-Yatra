@@ -4,6 +4,7 @@ from django.core.validators import MinValueValidator
 from decimal import Decimal
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.db import transaction
 
 class Category(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -99,11 +100,13 @@ class GoalContribution(models.Model):
     
     def save(self, *args, **kwargs):
         # Update the goal's current amount when a contribution is made
-        self.goal.current_amount += self.amount
-        if self.goal.current_amount >= self.goal.target_amount:
-            self.goal.achieved = True
-        self.goal.save()
-        super().save(*args, **kwargs)
+        with transaction.atomic():
+            goal = SavingsGoal.objects.select_for_update().get(id=self.goal_id)
+            goal.current_amount += self.amount
+            if goal.current_amount >= goal.target_amount:
+                goal.achieved = True
+            goal.save()
+            super().save(*args, **kwargs)
 
 class Feedback(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
