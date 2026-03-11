@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db import transaction
 from django.db.models import Sum
 from django.http import HttpResponse, JsonResponse
 from django.template.loader import render_to_string
@@ -14,7 +15,6 @@ from django.contrib.auth import update_session_auth_hash, authenticate, login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from django.urls import reverse_lazy
-from django.views.decorators.csrf import csrf_exempt
 
 @login_required
 def dashboard(request):
@@ -55,18 +55,19 @@ def add_expense(request):
         if form.is_valid():
             expense = form.save(commit=False)
             expense.user = request.user
-            balance = Balance.objects.filter(user=request.user).first()
-            if not balance:
-                messages.error(request, 'Please set your initial balance first!')
-                return redirect('set_balance')
-            if balance.current_amount >= expense.amount:
-                balance.current_amount -= expense.amount
-                balance.save()
-                expense.save()
-                messages.success(request, 'Expense added successfully!')
-                return redirect('dashboard')
-            else:
-                messages.error(request, 'Insufficient balance!')
+            with transaction.atomic():
+                balance = Balance.objects.select_for_update().filter(user=request.user).first()
+                if not balance:
+                    messages.error(request, 'Please set your initial balance first!')
+                    return redirect('set_balance')
+                if balance.current_amount >= expense.amount:
+                    balance.current_amount -= expense.amount
+                    balance.save()
+                    expense.save()
+                    messages.success(request, 'Expense added successfully!')
+                    return redirect('dashboard')
+                else:
+                    messages.error(request, 'Insufficient balance!')
     else:
         # Only show categories for this user
         form = ExpenseForm()
@@ -163,17 +164,17 @@ def add_income(request):
         if form.is_valid():
             income = form.save(commit=False)
             income.user = request.user
-            
-            balance = Balance.objects.filter(user=request.user).first()
-            if not balance:
-                messages.error(request, 'Please set your initial balance first!')
-                return redirect('set_balance')
-                
-            balance.current_amount += income.amount
-            balance.save()
-            income.save()
-            messages.success(request, 'Income added successfully!')
-            return redirect('dashboard')
+            with transaction.atomic():
+                balance = Balance.objects.select_for_update().filter(user=request.user).first()
+                if not balance:
+                    messages.error(request, 'Please set your initial balance first!')
+                    return redirect('set_balance')
+
+                balance.current_amount += income.amount
+                balance.save()
+                income.save()
+                messages.success(request, 'Income added successfully!')
+                return redirect('dashboard')
     else:
         form = IncomeForm()
         form.fields['category'].queryset = IncomeCategory.objects.filter(user=request.user)
@@ -296,9 +297,25 @@ def edit_expense(request, expense_id):
         form = ExpenseForm(request.POST, instance=expense)
         form.fields['category'].queryset = Category.objects.filter(user=request.user)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Expense updated successfully!')
-            return redirect('expense_history')
+            with transaction.atomic():
+                old_expense_amount = Expense.objects.get(id=expense_id).amount
+                new_expense = form.save(commit=False)
+                balance = Balance.objects.select_for_update().filter(user=request.user).first()
+                if balance:
+                    balance.current_amount += old_expense_amount  # Add back old amount
+                    if balance.current_amount >= new_expense.amount:
+                        balance.current_amount -= new_expense.amount # Subtract new amount
+                        balance.save()
+                        new_expense.save()
+                        messages.success(request, 'Expense updated successfully!')
+                        return redirect('expense_history')
+                    else:
+                        messages.error(request, 'Insufficient balance to update this expense!')
+                        return render(request, 'expenses/edit_expense_inline.html', {'form': form, 'expense': expense})
+                else:
+                    new_expense.save()
+                    messages.success(request, 'Expense updated successfully!')
+                    return redirect('expense_history')
     else:
         form = ExpenseForm(instance=expense)
         form.fields['category'].queryset = Category.objects.filter(user=request.user)
@@ -311,17 +328,18 @@ def edit_income(request, income_id):
         form = IncomeForm(request.POST, instance=income)
         form.fields['category'].queryset = IncomeCategory.objects.filter(user=request.user)
         if form.is_valid():
-            income = form.save(commit=False)
-            # Update balance if amount changed
-            old_income_amount = Income.objects.get(id=income_id).amount
-            balance = Balance.objects.filter(user=request.user).first()
-            if balance:
-                balance.current_amount -= old_income_amount  # Subtract old amount
-                balance.current_amount += income.amount     # Add new amount
-                balance.save()
-            income.save()
-            messages.success(request, 'Income updated successfully!')
-            return redirect('income_history')
+            with transaction.atomic():
+                income = form.save(commit=False)
+                # Update balance if amount changed
+                old_income_amount = Income.objects.get(id=income_id).amount
+                balance = Balance.objects.select_for_update().filter(user=request.user).first()
+                if balance:
+                    balance.current_amount -= old_income_amount  # Subtract old amount
+                    balance.current_amount += income.amount     # Add new amount
+                    balance.save()
+                income.save()
+                messages.success(request, 'Income updated successfully!')
+                return redirect('income_history')
     else:
         form = IncomeForm(instance=income)
         form.fields['category'].queryset = IncomeCategory.objects.filter(user=request.user)
@@ -338,35 +356,56 @@ def list_savings_goals(request):
 
 @login_required
 def edit_savings_goal(request, goal_id):
+    # Fetch the goal without a lock for GET requests and for creating the form instance
     goal = get_object_or_404(SavingsGoal, id=goal_id, user=request.user)
     if request.method == 'POST':
         form = SavingsGoalForm(request.POST, request.FILES, instance=goal)
         if form.is_valid():
-            amount_to_add = form.cleaned_data.get('amount_to_add')
-            if amount_to_add and amount_to_add > 0:
-                remaining = goal.target_amount - goal.current_amount
-                if amount_to_add > remaining:
-                    amount_to_add = remaining
-                    messages.warning(request, f'You can only add up to the remaining amount (₹{remaining}) to reach your goal.')
-                if amount_to_add > 0:
-                    goal.current_amount = goal.current_amount + amount_to_add
-                    if goal.current_amount >= goal.target_amount and not goal.achieved:
-                        goal.achieved = True
-                        # Check if completed within target date
-                        if goal.end_date >= date.today():
-                            Achievement.objects.create(
-                                user=request.user,
-                                goal=goal,
-                                medal_type="Goal Achiever"
-                            )
-                            messages.success(request, f'Congratulations! You achieved your goal: {goal.title}! One step closer to financial stability.')
-                        else:
-                            messages.info(request, f'You achieved your goal: {goal.title}, but after the target date.')
-                    messages.success(request, f'Successfully added {amount_to_add} to {goal.title}!')
-                else:
-                    messages.warning(request, 'Goal already reached. No more money can be added.')
-            # Save the form instance to update other goal fields as well
-            form.save()
+            with transaction.atomic():
+                # Lock the database row
+                locked_goal = SavingsGoal.objects.select_for_update().get(id=goal_id, user=request.user)
+
+                amount_to_add = form.cleaned_data.get('amount_to_add')
+                if amount_to_add and amount_to_add > 0:
+                    remaining = locked_goal.target_amount - locked_goal.current_amount
+                    if amount_to_add > remaining:
+                        amount_to_add = remaining
+                        messages.warning(request, f'You can only add up to the remaining amount (₹{remaining}) to reach your goal.')
+                    if amount_to_add > 0:
+                        locked_goal.current_amount = locked_goal.current_amount + amount_to_add
+                        if locked_goal.current_amount >= locked_goal.target_amount and not locked_goal.achieved:
+                            locked_goal.achieved = True
+                            # Check if completed within target date
+                            if locked_goal.end_date >= date.today():
+                                Achievement.objects.create(
+                                    user=request.user,
+                                    goal=locked_goal,
+                                    medal_type="Goal Achiever"
+                                )
+                                messages.success(request, f'Congratulations! You achieved your goal: {locked_goal.title}! One step closer to financial stability.')
+                            else:
+                                messages.info(request, f'You achieved your goal: {locked_goal.title}, but after the target date.')
+                        messages.success(request, f'Successfully added {amount_to_add} to {locked_goal.title}!')
+                    else:
+                        messages.warning(request, 'Goal already reached. No more money can be added.')
+
+                # We need to save the fields modified by the form (e.g., title, end_date)
+                # onto the locked instance to avoid overwriting current_amount from the form.
+                form_goal = form.save(commit=False)
+                locked_goal.title = form_goal.title
+                locked_goal.target_amount = form_goal.target_amount
+                locked_goal.end_date = form_goal.end_date
+                locked_goal.priority = form_goal.priority
+                locked_goal.why_it_matters = form_goal.why_it_matters
+                if form_goal.picture:
+                    locked_goal.picture = form_goal.picture
+
+                # Check if increasing target amount un-achieves the goal
+                if locked_goal.current_amount < locked_goal.target_amount:
+                    locked_goal.achieved = False
+
+                locked_goal.save()
+
             return redirect('list_savings_goals')
     else:
         form = SavingsGoalForm(instance=goal)
@@ -413,30 +452,31 @@ def terms_and_conditions(request):
 @login_required
 def delete_expense(request, expense_id):
     if request.method == 'POST':
-        expense = get_object_or_404(Expense, id=expense_id, user=request.user)
-        # Update balance before deleting expense
-        balance = Balance.objects.filter(user=request.user).first()
-        if balance:
-            balance.current_amount += expense.amount # Add the amount back to balance
-            balance.save()
-        expense.delete()
+        with transaction.atomic():
+            expense = get_object_or_404(Expense, id=expense_id, user=request.user)
+            # Update balance before deleting expense
+            balance = Balance.objects.select_for_update().filter(user=request.user).first()
+            if balance:
+                balance.current_amount += expense.amount # Add the amount back to balance
+                balance.save()
+            expense.delete()
         return JsonResponse({'status': 'success'})
     return JsonResponse({'status': 'fail', 'message': 'Invalid request method'}, status=400)
 
 @login_required
 def delete_income(request, income_id):
     if request.method == 'POST':
-        income = get_object_or_404(Income, id=income_id, user=request.user)
-        # Update balance before deleting income
-        balance = Balance.objects.filter(user=request.user).first()
-        if balance:
-            balance.current_amount -= income.amount # Subtract the amount from balance
-            balance.save()
-        income.delete()
+        with transaction.atomic():
+            income = get_object_or_404(Income, id=income_id, user=request.user)
+            # Update balance before deleting income
+            balance = Balance.objects.select_for_update().filter(user=request.user).first()
+            if balance:
+                balance.current_amount -= income.amount # Subtract the amount from balance
+                balance.save()
+            income.delete()
         return JsonResponse({'status': 'success'})
     return JsonResponse({'status': 'fail', 'message': 'Invalid request method'}, status=400)
 
-@csrf_exempt
 def submit_feedback(request):
     if request.method == 'POST':
         form = FeedbackForm(request.POST)
