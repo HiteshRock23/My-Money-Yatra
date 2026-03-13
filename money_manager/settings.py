@@ -28,7 +28,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "unsafe-secret-key-for-dev")
 DEBUG = os.environ.get("RENDER") != "TRUE"
 
 
-ALLOWED_HOSTS = ['*']  # This is fine for getting started
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 
 # Application definition
