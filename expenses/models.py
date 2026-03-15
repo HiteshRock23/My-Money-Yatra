@@ -98,12 +98,16 @@ class GoalContribution(models.Model):
         return f"{self.user.username} - {self.amount} - {self.date.strftime('%Y-%m-%d')}"
     
     def save(self, *args, **kwargs):
-        # Update the goal's current amount when a contribution is made
-        self.goal.current_amount += self.amount
-        if self.goal.current_amount >= self.goal.target_amount:
-            self.goal.achieved = True
-        self.goal.save()
-        super().save(*args, **kwargs)
+        from django.db import transaction
+        with transaction.atomic():
+            # Update the goal's current amount when a contribution is made
+            goal = SavingsGoal.objects.select_for_update().get(id=self.goal_id)
+            goal.current_amount += self.amount
+            if goal.current_amount >= goal.target_amount:
+                goal.achieved = True
+            goal.save()
+            self.goal = goal
+            super().save(*args, **kwargs)
 
 class Feedback(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
@@ -112,19 +116,3 @@ class Feedback(models.Model):
 
     def __str__(self):
         return f"Feedback from {self.user or 'Anonymous'} at {self.submitted_at:%Y-%m-%d %H:%M}"
-
-# class Profile(models.Model):
-#     user = models.OneToOneField(User, on_delete=models.CASCADE)
-#     image = models.ImageField(default='default.jpg', upload_to='profile_pics')
-
-#     def __str__(self):
-#         return f'{self.user.username} Profile'
-
-# @receiver(post_save, sender=User)
-# def create_user_profile(sender, instance, created, **kwargs):
-#     if created:
-#         Profile.objects.create(user=instance)
-
-# @receiver(post_save, sender=User)
-# def save_user_profile(sender, instance, **kwargs):
-#     instance.profile.save()
