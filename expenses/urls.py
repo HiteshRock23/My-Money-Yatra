@@ -11,7 +11,6 @@ urlpatterns = [
     path('savings-goals/delete/<int:goal_id>/', views.delete_savings_goal, name='delete_savings_goal'),
     path('expense-history/', views.expense_history, name='expense_history'),
     path('edit-expense/<int:expense_id>/', views.edit_expense, name='edit_expense'),
-    # path('export-expenses-pdf/', views.export_expenses_pdf, name='export_expenses_pdf'),  # Temporarily removed
     path('add-category/', views.add_category, name='add_category'),
     path('categories/', views.list_categories, name='list_categories'),
     path('add-income/', views.add_income, name='add_income'),
