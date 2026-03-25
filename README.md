@@ -17,22 +17,22 @@ A user-friendly personal finance tracker built with Django to help users log exp
 
 
 ---
-git stat
+
 ## 🧰 Tech Stack
 
 - **Backend**: Django (Python)
 - **Frontend**: HTML, CSS
 - **Database**: SQLite (default)
+
 ---
-##🤝 Contributing
+
+## 🤝 Contributing
 Contributions are welcome!<br>
 If you'd like to suggest a feature or fix a bug:<br>
 
-Fork the repository<br>
-Create a new branch<br>
-Submit a pull request<br>
-
+1. Fork the repository
+2. Create a new branch
+3. Submit a pull request
 
 ## Note
-This application is for tracking and managing expenses only. It does not handle actual money transactions. 
->>>>>>> 6990c37bc561f5ec4d31bab15a4a4768e344ffae
+This application is for tracking and managing expenses only. It does not handle actual money transactions.
