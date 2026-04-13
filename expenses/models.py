@@ -1,9 +1,9 @@
-from django.db import models
-from django.contrib.auth.models import User
-from django.core.validators import MinValueValidator
 from decimal import Decimal
-from django.db.models.signals import post_save
-from django.dispatch import receiver
+from django.db import models
+from django.contrib.auth import get_user_model
+from django.core.validators import MinValueValidator
+
+User = get_user_model()
 
 class Category(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -18,7 +18,8 @@ class Category(models.Model):
 
 class Expense(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    amount = models.DecimalField(max_digits=10, decimal_places=2,
+                                 validators=[MinValueValidator(Decimal('0.01'))])
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
     description = models.TextField()
     recipient = models.CharField(max_length=200, blank=True)
@@ -35,7 +36,8 @@ class SavingsGoal(models.Model):
     ]
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     title = models.CharField(max_length=200, default='My Savings Goal')
-    target_amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    target_amount = models.DecimalField(max_digits=10, decimal_places=2,
+                                        validators=[MinValueValidator(Decimal('0.01'))])
     current_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     start_date = models.DateField(null=True, blank=True)
     end_date = models.DateField()
@@ -49,7 +51,8 @@ class SavingsGoal(models.Model):
 
 class Balance(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    initial_amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    initial_amount = models.DecimalField(max_digits=10, decimal_places=2,
+                                         validators=[MinValueValidator(Decimal('0.01'))])
     current_amount = models.DecimalField(max_digits=10, decimal_places=2)
     last_updated = models.DateTimeField(auto_now=True)
     
@@ -78,7 +81,8 @@ class IncomeCategory(models.Model):
 
 class Income(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    amount = models.DecimalField(max_digits=10, decimal_places=2,
+                                 validators=[MinValueValidator(Decimal('0.01'))])
     category = models.ForeignKey(IncomeCategory, on_delete=models.SET_NULL, null=True)
     description = models.TextField()
     source = models.CharField(max_length=200, blank=True)
@@ -90,7 +94,8 @@ class Income(models.Model):
 class GoalContribution(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     goal = models.ForeignKey(SavingsGoal, on_delete=models.CASCADE)
-    amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    amount = models.DecimalField(max_digits=10, decimal_places=2,
+                                 validators=[MinValueValidator(Decimal('0.01'))])
     date = models.DateTimeField(auto_now_add=True)
     description = models.TextField(blank=True)
     
@@ -98,12 +103,16 @@ class GoalContribution(models.Model):
         return f"{self.user.username} - {self.amount} - {self.date.strftime('%Y-%m-%d')}"
     
     def save(self, *args, **kwargs):
+        from django.db import transaction
         # Update the goal's current amount when a contribution is made
-        self.goal.current_amount += self.amount
-        if self.goal.current_amount >= self.goal.target_amount:
-            self.goal.achieved = True
-        self.goal.save()
-        super().save(*args, **kwargs)
+        # Use an atomic transaction and lock the goal to prevent race conditions
+        with transaction.atomic():
+            locked_goal = SavingsGoal.objects.select_for_update().get(id=self.goal_id)
+            locked_goal.current_amount += self.amount
+            if locked_goal.current_amount >= locked_goal.target_amount:
+                locked_goal.achieved = True
+            locked_goal.save()
+            super().save(*args, **kwargs)
 
 class Feedback(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)

@@ -1,8 +1,10 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
-from .models import Expense, SavingsGoal, Balance, Category, IncomeCategory, Income, GoalContribution, Feedback
-# from .models import Profile
+from django.contrib.auth import get_user_model
+from .models import (Expense, SavingsGoal, Balance, Category, IncomeCategory,
+                     Income, GoalContribution, Feedback)
+
+User = get_user_model()
 
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True)
