@@ -1,0 +1,240 @@
+./expenses/admin.py:2:80: E501 line too long (82 > 79 characters)
+./expenses/admin.py:4:1: E302 expected 2 blank lines, found 1
+./expenses/admin.py:9:1: E302 expected 2 blank lines, found 1
+./expenses/admin.py:16:1: E302 expected 2 blank lines, found 1
+./expenses/admin.py:18:80: E501 line too long (100 > 79 characters)
+./expenses/admin.py:22:1: E302 expected 2 blank lines, found 1
+./expenses/admin.py:27:1: E302 expected 2 blank lines, found 1
+./expenses/admin.py:33:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:4:80: E501 line too long (111 > 79 characters)
+./expenses/forms.py:7:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:14:80: E501 line too long (91 > 79 characters)
+./expenses/forms.py:25:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:35:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:36:80: E501 line too long (130 > 79 characters)
+./expenses/forms.py:37:41: E127 continuation line over-indented for visual indent
+./expenses/forms.py:37:80: E501 line too long (114 > 79 characters)
+./expenses/forms.py:41:80: E501 line too long (110 > 79 characters)
+./expenses/forms.py:49:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:57:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:65:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:73:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:82:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:91:1: E302 expected 2 blank lines, found 1
+./expenses/forms.py:96:80: E501 line too long (92 > 79 characters)
+./expenses/forms.py:102:29: W291 trailing whitespace
+./expenses/forms.py:102:30: W292 no newline at end of file
+./expenses/migrations/0001_initial.py:22:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:23:80: E501 line too long (161 > 79 characters)
+./expenses/migrations/0001_initial.py:24:80: E501 line too long (89 > 79 characters)
+./expenses/migrations/0001_initial.py:26:80: E501 line too long (121 > 79 characters)
+./expenses/migrations/0001_initial.py:32:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:35:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:44:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:45:80: E501 line too long (153 > 79 characters)
+./expenses/migrations/0001_initial.py:49:80: E501 line too long (129 > 79 characters)
+./expenses/migrations/0001_initial.py:50:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:56:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:59:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:68:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:69:80: E501 line too long (153 > 79 characters)
+./expenses/migrations/0001_initial.py:73:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:74:80: E501 line too long (135 > 79 characters)
+./expenses/migrations/0001_initial.py:80:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:81:80: E501 line too long (87 > 79 characters)
+./expenses/migrations/0001_initial.py:82:80: E501 line too long (160 > 79 characters)
+./expenses/migrations/0001_initial.py:83:80: E501 line too long (100 > 79 characters)
+./expenses/migrations/0001_initial.py:87:80: E501 line too long (146 > 79 characters)
+./expenses/migrations/0001_initial.py:88:80: E501 line too long (98 > 79 characters)
+./expenses/migrations/0001_initial.py:90:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:96:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0001_initial.py:99:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0001_initial.py:100:80: E501 line too long (116 > 79 characters)
+./expenses/migrations/0002_goalcontribution.py:21:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0002_goalcontribution.py:22:80: E501 line too long (153 > 79 characters)
+./expenses/migrations/0002_goalcontribution.py:25:80: E501 line too long (116 > 79 characters)
+./expenses/migrations/0002_goalcontribution.py:26:80: E501 line too long (118 > 79 characters)
+./expenses/migrations/0003_feedback.py:19:80: E501 line too long (117 > 79 characters)
+./expenses/migrations/0003_feedback.py:22:80: E501 line too long (142 > 79 characters)
+./expenses/models.py:5:1: F401 'django.db.models.signals.post_save' imported but unused
+./expenses/models.py:6:1: F401 'django.dispatch.receiver' imported but unused
+./expenses/models.py:8:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:12:1: W293 blank line contains whitespace
+./expenses/models.py:15:1: W293 blank line contains whitespace
+./expenses/models.py:19:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:21:80: E501 line too long (114 > 79 characters)
+./expenses/models.py:22:80: E501 line too long (80 > 79 characters)
+./expenses/models.py:26:1: W293 blank line contains whitespace
+./expenses/models.py:28:80: E501 line too long (89 > 79 characters)
+./expenses/models.py:30:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:38:80: E501 line too long (121 > 79 characters)
+./expenses/models.py:39:80: E501 line too long (84 > 79 characters)
+./expenses/models.py:43:80: E501 line too long (90 > 79 characters)
+./expenses/models.py:44:80: E501 line too long (82 > 79 characters)
+./expenses/models.py:46:1: W293 blank line contains whitespace
+./expenses/models.py:50:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:52:80: E501 line too long (122 > 79 characters)
+./expenses/models.py:55:1: W293 blank line contains whitespace
+./expenses/models.py:59:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:64:1: W293 blank line contains whitespace
+./expenses/models.py:66:80: E501 line too long (102 > 79 characters)
+./expenses/models.py:68:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:72:1: W293 blank line contains whitespace
+./expenses/models.py:75:1: W293 blank line contains whitespace
+./expenses/models.py:79:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:81:80: E501 line too long (114 > 79 characters)
+./expenses/models.py:82:80: E501 line too long (86 > 79 characters)
+./expenses/models.py:86:1: W293 blank line contains whitespace
+./expenses/models.py:88:80: E501 line too long (89 > 79 characters)
+./expenses/models.py:90:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:93:80: E501 line too long (114 > 79 characters)
+./expenses/models.py:96:1: W293 blank line contains whitespace
+./expenses/models.py:98:80: E501 line too long (89 > 79 characters)
+./expenses/models.py:99:1: W293 blank line contains whitespace
+./expenses/models.py:108:1: E302 expected 2 blank lines, found 1
+./expenses/models.py:109:80: E501 line too long (84 > 79 characters)
+./expenses/models.py:114:80: E501 line too long (96 > 79 characters)
+./expenses/models.py:118:80: E501 line too long (80 > 79 characters)
+./expenses/tests.py:1:1: F401 'django.test.TestCase' imported but unused
+./expenses/urls.py:9:80: E501 line too long (80 > 79 characters)
+./expenses/urls.py:10:80: E501 line too long (97 > 79 characters)
+./expenses/urls.py:11:80: E501 line too long (103 > 79 characters)
+./expenses/urls.py:13:80: E501 line too long (84 > 79 characters)
+./expenses/urls.py:14:80: E501 line too long (113 > 79 characters)
+./expenses/urls.py:19:80: E501 line too long (80 > 79 characters)
+./expenses/urls.py:20:80: E501 line too long (88 > 79 characters)
+./expenses/urls.py:21:80: E501 line too long (97 > 79 characters)
+./expenses/urls.py:24:2: W291 trailing whitespace
+./expenses/urls.py:24:3: W292 no newline at end of file
+./expenses/views.py:5:1: F401 'django.http.HttpResponse' imported but unused
+./expenses/views.py:6:1: F401 'django.template.loader.render_to_string' imported but unused
+./expenses/views.py:7:80: E501 line too long (86 > 79 characters)
+./expenses/views.py:8:1: F401 'datetime.timedelta' imported but unused
+./expenses/views.py:9:12: E261 at least two spaces before inline comment
+./expenses/views.py:10:1: F401 '.models.GoalContribution' imported but unused
+./expenses/views.py:10:80: E501 line too long (114 > 79 characters)
+./expenses/views.py:11:1: F401 '.forms.GoalContributionForm' imported but unused
+./expenses/views.py:11:80: E501 line too long (164 > 79 characters)
+./expenses/views.py:12:1: F401 'django.contrib.auth.forms.UserChangeForm' imported but unused
+./expenses/views.py:12:1: F401 'django.contrib.auth.forms.PasswordChangeForm' imported but unused
+./expenses/views.py:12:80: E501 line too long (92 > 79 characters)
+./expenses/views.py:13:1: F401 'django.contrib.auth.update_session_auth_hash' imported but unused
+./expenses/views.py:14:1: F401 'django.contrib.auth.mixins.LoginRequiredMixin' imported but unused
+./expenses/views.py:15:1: F401 'django.views.generic.ListView' imported but unused
+./expenses/views.py:16:1: F401 'django.urls.reverse_lazy' imported but unused
+./expenses/views.py:19:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:25:80: E501 line too long (87 > 79 characters)
+./expenses/views.py:26:1: W293 blank line contains whitespace
+./expenses/views.py:34:1: W293 blank line contains whitespace
+./expenses/views.py:40:1: W293 blank line contains whitespace
+./expenses/views.py:51:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:60:80: E501 line too long (81 > 79 characters)
+./expenses/views.py:73:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:75:80: E501 line too long (82 > 79 characters)
+./expenses/views.py:79:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:92:1: W293 blank line contains whitespace
+./expenses/views.py:95:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:107:1: W293 blank line contains whitespace
+./expenses/views.py:110:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:116:80: E501 line too long (156 > 79 characters)
+./expenses/views.py:119:80: E501 line too long (82 > 79 characters)
+./expenses/views.py:120:1: W293 blank line contains whitespace
+./expenses/views.py:132:80: E501 line too long (89 > 79 characters)
+./expenses/views.py:133:2: W291 trailing whitespace
+./expenses/views.py:136:2: W291 trailing whitespace
+./expenses/views.py:140:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:154:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:157:80: E501 line too long (87 > 79 characters)
+./expenses/views.py:159:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:166:1: W293 blank line contains whitespace
+./expenses/views.py:169:80: E501 line too long (81 > 79 characters)
+./expenses/views.py:171:1: W293 blank line contains whitespace
+./expenses/views.py:179:80: E501 line too long (91 > 79 characters)
+./expenses/views.py:181:80: E501 line too long (81 > 79 characters)
+./expenses/views.py:185:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:191:80: E501 line too long (153 > 79 characters)
+./expenses/views.py:193:80: E501 line too long (84 > 79 characters)
+./expenses/views.py:194:80: E501 line too long (87 > 79 characters)
+./expenses/views.py:195:1: W293 blank line contains whitespace
+./expenses/views.py:204:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:218:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:220:80: E501 line too long (82 > 79 characters)
+./expenses/views.py:221:80: E501 line too long (94 > 79 characters)
+./expenses/views.py:223:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:228:80: E501 line too long (125 > 79 characters)
+./expenses/views.py:229:1: W293 blank line contains whitespace
+./expenses/views.py:232:80: E501 line too long (97 > 79 characters)
+./expenses/views.py:233:80: E501 line too long (116 > 79 characters)
+./expenses/views.py:234:80: E501 line too long (105 > 79 characters)
+./expenses/views.py:235:80: E501 line too long (98 > 79 characters)
+./expenses/views.py:236:80: E501 line too long (101 > 79 characters)
+./expenses/views.py:237:80: E501 line too long (81 > 79 characters)
+./expenses/views.py:238:80: E501 line too long (102 > 79 characters)
+./expenses/views.py:239:80: E501 line too long (94 > 79 characters)
+./expenses/views.py:240:80: E501 line too long (89 > 79 characters)
+./expenses/views.py:241:80: E501 line too long (99 > 79 characters)
+./expenses/views.py:242:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:243:80: E501 line too long (95 > 79 characters)
+./expenses/views.py:246:80: E501 line too long (86 > 79 characters)
+./expenses/views.py:251:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:252:80: E501 line too long (100 > 79 characters)
+./expenses/views.py:253:80: E501 line too long (98 > 79 characters)
+./expenses/views.py:254:80: E501 line too long (91 > 79 characters)
+./expenses/views.py:255:80: E501 line too long (107 > 79 characters)
+./expenses/views.py:256:80: E501 line too long (108 > 79 characters)
+./expenses/views.py:257:80: E501 line too long (108 > 79 characters)
+./expenses/views.py:258:80: E501 line too long (114 > 79 characters)
+./expenses/views.py:259:80: E501 line too long (90 > 79 characters)
+./expenses/views.py:260:80: E501 line too long (81 > 79 characters)
+./expenses/views.py:261:80: E501 line too long (108 > 79 characters)
+./expenses/views.py:264:80: E501 line too long (92 > 79 characters)
+./expenses/views.py:273:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:276:1: W293 blank line contains whitespace
+./expenses/views.py:289:1: W293 blank line contains whitespace
+./expenses/views.py:292:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:297:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:304:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:305:80: E501 line too long (99 > 79 characters)
+./expenses/views.py:307:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:312:80: E501 line too long (91 > 79 characters)
+./expenses/views.py:319:80: E501 line too long (82 > 79 characters)
+./expenses/views.py:327:80: E501 line too long (91 > 79 characters)
+./expenses/views.py:328:80: E501 line too long (96 > 79 characters)
+./expenses/views.py:330:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:339:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:350:80: E501 line too long (128 > 79 characters)
+./expenses/views.py:353:80: E501 line too long (87 > 79 characters)
+./expenses/views.py:362:80: E501 line too long (152 > 79 characters)
+./expenses/views.py:364:80: E501 line too long (119 > 79 characters)
+./expenses/views.py:365:80: E501 line too long (101 > 79 characters)
+./expenses/views.py:367:80: E501 line too long (98 > 79 characters)
+./expenses/views.py:379:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:382:33: E261 at least two spaces before inline comment
+./expenses/views.py:386:80: E501 line too long (84 > 79 characters)
+./expenses/views.py:393:80: E501 line too long (96 > 79 characters)
+./expenses/views.py:394:2: W291 trailing whitespace
+./expenses/views.py:398:80: E501 line too long (83 > 79 characters)
+./expenses/views.py:410:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:413:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:420:53: E261 at least two spaces before inline comment
+./expenses/views.py:420:80: E501 line too long (85 > 79 characters)
+./expenses/views.py:424:80: E501 line too long (92 > 79 characters)
+./expenses/views.py:426:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:433:52: E261 at least two spaces before inline comment
+./expenses/views.py:433:80: E501 line too long (86 > 79 characters)
+./expenses/views.py:437:80: E501 line too long (92 > 79 characters)
+./expenses/views.py:439:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:449:80: E501 line too long (82 > 79 characters)
+./expenses/views.py:450:80: E501 line too long (83 > 79 characters)
+./expenses/views.py:452:1: E302 expected 2 blank lines, found 1
+./expenses/views.py:464:80: E501 line too long (92 > 79 characters)
+./expenses/views.py:466:1: E302 expected 2 blank lines, found 1
+./money_manager/settings.py:96:80: E501 line too long (91 > 79 characters)
+./money_manager/settings.py:99:80: E501 line too long (81 > 79 characters)
+./money_manager/settings.py:102:80: E501 line too long (82 > 79 characters)
+./money_manager/settings.py:105:80: E501 line too long (83 > 79 characters)
+./money_manager/urls.py:20:1: F401 'django.views.generic.RedirectView' imported but unused
+./money_manager/urls.py:39:80: E501 line too long (85 > 79 characters)
+./money_manager/urls.py:40:80: E501 line too long (93 > 79 characters)
+./money_manager/urls.py:41:80: E501 line too long (89 > 79 characters)
+./money_manager/urls.py:45:80: E501 line too long (80 > 79 characters)
