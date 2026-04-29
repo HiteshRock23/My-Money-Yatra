@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+User = get_user_model()
 from .models import Expense, SavingsGoal, Balance, Category, IncomeCategory, Income, GoalContribution, Feedback
 # from .models import Profile
 
@@ -96,7 +97,3 @@ class FeedbackForm(forms.ModelForm):
             'message': forms.Textarea(attrs={'rows': 2, 'placeholder': 'Your feedback...'}),
         }
 
-# class ProfileForm(forms.ModelForm):
-#     class Meta:
-#         model = Profile
-#         fields = ['image'] 
