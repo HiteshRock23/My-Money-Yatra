@@ -1,17 +1,24 @@
+"""Forms for the expenses app."""
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
-from .models import Expense, SavingsGoal, Balance, Category, IncomeCategory, Income, GoalContribution, Feedback
-# from .models import Profile
+from django.contrib.auth import get_user_model
+from .models import (Expense, SavingsGoal, Balance, Category,
+                     IncomeCategory, Income, GoalContribution, Feedback)
+
+User = get_user_model()
+
 
 class UserRegistrationForm(UserCreationForm):
+    """Form for registering a new user."""
     email = forms.EmailField(required=True)
     first_name = forms.CharField(max_length=30, required=True)
     last_name = forms.CharField(max_length=30, required=True)
 
     class Meta:
         model = User
-        fields = ('username', 'email', 'first_name', 'last_name', 'password1', 'password2')
+        fields = ('username', 'email', 'first_name',
+                  'last_name', 'password1', 'password2')
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -22,7 +29,9 @@ class UserRegistrationForm(UserCreationForm):
             user.save()
         return user
 
+
 class ExpenseForm(forms.ModelForm):
+    """Form for adding or editing an expense."""
     class Meta:
         model = Expense
         fields = ['amount', 'category', 'description', 'recipient']
@@ -32,13 +41,21 @@ class ExpenseForm(forms.ModelForm):
             'category': forms.Select(attrs={'class': 'form-select'}),
         }
 
+
 class SavingsGoalForm(forms.ModelForm):
-    amount_to_add = forms.DecimalField(label='Add Money to Goal', max_digits=10, decimal_places=2, required=False, min_value=0.01,
-                                        widget=forms.NumberInput(attrs={'step': '0.01', 'class': 'form-control'}))
+    """Form for adding or editing a savings goal."""
+    amount_to_add = forms.DecimalField(
+        label='Add Money to Goal', max_digits=10,
+        decimal_places=2, required=False, min_value=0.01,
+        widget=forms.NumberInput(
+            attrs={'step': '0.01', 'class': 'form-control'}
+        )
+    )
 
     class Meta:
         model = SavingsGoal
-        fields = ['title', 'target_amount', 'start_date', 'end_date', 'priority', 'picture', 'why_it_matters']
+        fields = ['title', 'target_amount', 'start_date', 'end_date',
+                  'priority', 'picture', 'why_it_matters']
         widgets = {
             'target_amount': forms.NumberInput(attrs={'step': '0.01'}),
             'start_date': forms.DateInput(attrs={'type': 'date'}),
@@ -46,7 +63,9 @@ class SavingsGoalForm(forms.ModelForm):
             'why_it_matters': forms.Textarea(attrs={'rows': 3}),
         }
 
+
 class BalanceForm(forms.ModelForm):
+    """Form for adding or editing a balance."""
     class Meta:
         model = Balance
         fields = ['initial_amount']
@@ -54,7 +73,9 @@ class BalanceForm(forms.ModelForm):
             'initial_amount': forms.NumberInput(attrs={'step': '0.01'}),
         }
 
+
 class CategoryForm(forms.ModelForm):
+    """Form for adding or editing a category."""
     class Meta:
         model = Category
         fields = ['name', 'description']
@@ -62,7 +83,9 @@ class CategoryForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'rows': 3}),
         }
 
+
 class IncomeCategoryForm(forms.ModelForm):
+    """Form for adding or editing an income category."""
     class Meta:
         model = IncomeCategory
         fields = ['name', 'description']
@@ -70,7 +93,9 @@ class IncomeCategoryForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'rows': 3}),
         }
 
+
 class IncomeForm(forms.ModelForm):
+    """Form for adding or editing an income."""
     class Meta:
         model = Income
         fields = ['amount', 'category', 'description', 'source']
@@ -79,7 +104,9 @@ class IncomeForm(forms.ModelForm):
             'amount': forms.NumberInput(attrs={'step': '0.01'}),
         }
 
+
 class GoalContributionForm(forms.ModelForm):
+    """Form for adding or editing a goal contribution."""
     class Meta:
         model = GoalContribution
         fields = ['amount', 'description']
@@ -88,15 +115,14 @@ class GoalContributionForm(forms.ModelForm):
             'amount': forms.NumberInput(attrs={'step': '0.01'}),
         }
 
+
 class FeedbackForm(forms.ModelForm):
+    """Form for submitting feedback."""
     class Meta:
         model = Feedback
         fields = ['message']
         widgets = {
-            'message': forms.Textarea(attrs={'rows': 2, 'placeholder': 'Your feedback...'}),
+            'message': forms.Textarea(
+                attrs={'rows': 2, 'placeholder': 'Your feedback...'}
+            ),
         }
-
-# class ProfileForm(forms.ModelForm):
-#     class Meta:
-#         model = Profile
-#         fields = ['image'] 
