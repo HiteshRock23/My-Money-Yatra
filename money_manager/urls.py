@@ -14,16 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
-from django.views.generic import RedirectView
-from expenses.views import register, login_view
 from django.conf import settings
 from django.conf.urls.static import static
+
+from expenses.views import register, login_view
 from expenses.views import terms_and_conditions
 from expenses.views import delete_expense, delete_income
 from expenses.views import landing_page
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
