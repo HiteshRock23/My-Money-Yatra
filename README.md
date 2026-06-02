@@ -17,7 +17,7 @@ A user-friendly personal finance tracker built with Django to help users log exp
 
 
 ---
-git stat
+
 ## 🧰 Tech Stack
 
 - **Backend**: Django (Python)
@@ -34,5 +34,4 @@ Submit a pull request<br>
 
 
 ## Note
-This application is for tracking and managing expenses only. It does not handle actual money transactions. 
->>>>>>> 6990c37bc561f5ec4d31bab15a4a4768e344ffae
+This application is for tracking and managing expenses only. It does not handle actual money transactions.
